@@ -1,0 +1,81 @@
+warning: mathlib: repository '/workspace/ns-fix/ctcr/.lake/packages/mathlib' has local changes
+✔ [8264/8279] Built FrohmanianTetherConditional.FrohmanianTripleArchitecture (4.6s)
+✔ [8265/8279] Built FrohmanianTetherConditional.FrohmanianTripleArchitectureLifespan (3.3s)
+✔ [8266/8279] Built FrohmanianTetherConditional.AnalyticBridgeTarget (8.8s)
+✔ [8267/8279] Built FrohmanianTetherConditional.ClassicalNS (9.7s)
+✔ [8268/8279] Built FrohmanianTetherConditional.ClassicalEstimatePieces (11s)
+✔ [8269/8279] Built FrohmanianTetherConditional.ClassicalNSOpenTarget (4.2s)
+✔ [8270/8279] Built FrohmanianTetherConditional.AnalyticBridgeRefutation (5.2s)
+✔ [8271/8279] Built FrohmanianTetherConditional.SemanticsPillars (4.8s)
+✔ [8272/8279] Built FrohmanianTetherConditional.BKMCriterionRefutation (4.0s)
+✔ [8273/8279] Built FrohmanianTetherConditional.SemanticsUnifiedHs (4.0s)
+✔ [8274/8279] Built FrohmanianTetherConditional (5.2s)
+⚠ [8276/8279] Built FrohmanianTetherConditional.HypothesisBRefutation (6.0s)
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:110:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:204:19: This simp argument is unused:
+  norm_e
+
+Hint: Omit it from the simp argument list.
+  simp [e_apply, n̵o̵r̵m̵_̵e̵,̵ ̵abs_mul, abs_of_pos Real.pi_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:204:27: This simp argument is unused:
+  abs_mul
+
+Hint: Omit it from the simp argument list.
+  simp [e_apply, norm_e, abs_m̵u̵l̵,̵ ̵a̵b̵s̵_̵of_pos Real.pi_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:204:36: This simp argument is unused:
+  abs_of_pos Real.pi_pos
+
+Hint: Omit it from the simp argument list.
+  simp [e_apply, norm_e, abs_mul,̵ ̵a̵b̵s̵_̵o̵f̵_̵p̵o̵s̵ ̵R̵e̵a̵l̵.̵p̵i̵_̵p̵o̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:218:75: unused variable `hT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8277/8279] Built FrohmanianTetherConditional.Semantics (3.9s)
+⚠ [8278/8279] Built FrohmanianTetherConditional.SemanticsVacuity (5.8s)
+warning: FrohmanianTetherConditional/SemanticsVacuity.lean:164:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FrohmanianTetherConditional/SemanticsVacuity.lean:176:4: Try this: intro ⟨N, ν, hν, s, hs, u0, hper, hu0, sol, hdisj⟩ hall
+Build completed successfully (8279 jobs).
+warning: mathlib: repository '/workspace/ns-fix/ctcr/.lake/packages/mathlib' has local changes
+⚠ [8266/8267] Replayed FrohmanianTetherConditional.HypothesisBRefutation
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:110:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:204:19: This simp argument is unused:
+  norm_e
+
+Hint: Omit it from the simp argument list.
+  simp [e_apply, n̵o̵r̵m̵_̵e̵,̵ ̵abs_mul, abs_of_pos Real.pi_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:204:27: This simp argument is unused:
+  abs_mul
+
+Hint: Omit it from the simp argument list.
+  simp [e_apply, norm_e, abs_m̵u̵l̵,̵ ̵a̵b̵s̵_̵of_pos Real.pi_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:204:36: This simp argument is unused:
+  abs_of_pos Real.pi_pos
+
+Hint: Omit it from the simp argument list.
+  simp [e_apply, norm_e, abs_mul,̵ ̵a̵b̵s̵_̵o̵f̵_̵p̵o̵s̵ ̵R̵e̵a̵l̵.̵p̵i̵_̵p̵o̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FrohmanianTetherConditional/HypothesisBRefutation.lean:218:75: unused variable `hT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8267 jobs).

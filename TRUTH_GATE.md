@@ -7,17 +7,16 @@ from the forbidden-token scan. File lists for every build scan come from
 `git ls-files '*.lean'` (omitting only `.lake/`). Any `sorry` in the official
 `lake build` log fails the check.
 
-Scope: the main lock certifies only the implication
-`Hypothesis B → BKMCriterion → AnalyticBridgeStatement`. The two hypotheses
-are assumptions, not theorems. An independent review of whether those
-encodings are faithful, and whether they are vacuous, is in progress.
-Clay Millennium Problem Statement (B) remains open.
+Scope: the main lock certifies Theorem A,
+`BKMCriterionSmooth → (FormBPerSolution ↔ AnalyticBridgeStatement)`, together with
+`∀ C⋆, ¬ HypothesisB C⋆` and `¬ BKMCriterion`. `BKMCriterionSmooth` is an assumption,
+not a theorem of this development. Clay Millennium Problem Statement (B) remains open.
 
 ## Unified paper
 
 - Path: `paper/Frohmanian_Tether_Unified.tex`
-- SHA-256: `e8723c81b7d94f595b053e8e260c8037f349960951a6612f18b98b73f46703f4`
-- Main theorem: `ClassicalNS.analyticBridge_of_formB_forall`
+- SHA-256: `952eff8ad84bf7910ec13354b47732166b08e8ec722c43fb5b0a3558f79995e7`
+- Main theorems: `ClassicalNS.analyticBridge_iff_formB`, `ClassicalNS.not_hypothesisB`, `ClassicalNS.not_BKMCriterion`
 - Companion theorem (additional lock `unified-formB-Hs`): `ClassicalNS.formB_Hs_bound`
 
 Verbatim locked quotes:
@@ -32,12 +31,30 @@ For a bound \(C_\star:\R\to\R\), Hypothesis~B says: for every viscosity \(\nu\),
 ```
 
 ```
-\begin{definition}[Named BKM hypothesis, Lean \texttt{BKMCriterion}]\label{def:bkm}
-\texttt{BKMCriterion} says: for every maximal classical solution with \(T^\star\neq\top\),
+\begin{definition}[Lean \texttt{BKMCriterion}]\label{def:bkmAll}
+\texttt{BKMCriterion} says: for every viscosity \(\nu\), every initial datum \(\uvec_0\), and every maximal classical solution with \(T^\star\neq\top\),
+\[
+\int_{[0,T^\star)}^\texttt{-}\texttt{ENNReal.ofReal}(\texttt{gradLinf}(\uvec(t)))\,dt=\top.
+\]
+\end{definition}
+```
+
+```
+\begin{definition}[Named BKM hypothesis, Lean \texttt{BKMCriterionSmooth}]\label{def:bkm}
+\texttt{BKMCriterionSmooth} says: for every viscosity \(\nu\), every smooth, periodic, divergence-free initial datum \(\uvec_0\), and every maximal classical solution with \(T^\star\neq\top\),
 \[
 \int_{[0,T^\star)}^\texttt{-}\texttt{ENNReal.ofReal}(\texttt{gradLinf}(\uvec(t)))\,dt=\top.
 \]
 This is a named hypothesis in the Lean development, written after the Beale--Kato--Majda continuation criterion~\cite{BKM1984}. It is not proved in Lean.
+\end{definition}
+```
+
+```
+\begin{definition}[Form~B per solution, Lean \texttt{FormBPerSolution}]\label{def:formB}
+Form~B per solution says: for every \(\nu>0\), every smooth, periodic, divergence-free initial datum \(\uvec_0\), every maximal classical solution \(\mathrm{sol}\), and every \(T>0\), there is a real number \(C\) with
+\[
+\texttt{gradIntegral}(\mathrm{sol},T)\le \texttt{ENNReal.ofReal}(C).
+\]
 \end{definition}
 ```
 
@@ -48,15 +65,22 @@ The analytic bridge statement says: for every \(\nu>0\) and every smooth, period
 ```
 
 ```
-\begin{theorem}[Conditional implication, Lean \texttt{analyticBridge\_of\_formB} / \texttt{analyticBridge\_of\_formB\_forall}]\label{thm:A}
-For every bound \(C_\star:\R\to\R\), if Hypothesis~B holds for \(C_\star\) and if \texttt{BKMCriterion} holds, then the analytic bridge statement holds.
+\begin{proposition}[Lean \texttt{not\_hypothesisB}, \texttt{not\_BKMCriterion}]\label{prop:false}
+(i) For every bound \(C_\star:\R\to\R\) there are a viscosity \(\nu\), an initial datum \(\uvec_0\), a maximal classical solution \(\mathrm{sol}\) and a time \(T>0\) with \(\texttt{ENNReal.ofReal}(C_\star(T))<\texttt{gradIntegral}(\mathrm{sol},T)\). Hence Hypothesis~B fails for every \(C_\star\).
+(ii) There are a viscosity \(\nu\), an initial datum \(\uvec_0\) and a maximal classical solution with \(T^\star\neq\top\) and \(\int_{[0,T^\star)}^\texttt{-}\texttt{ENNReal.ofReal}(\texttt{gradLinf}(\uvec(t)))\,dt\neq\top\). Hence \texttt{BKMCriterion} is false.
+\end{proposition}
+```
+
+```
+\begin{theorem}[Conditional equivalence, Lean \texttt{analyticBridge\_iff\_formB}]\label{thm:A}
+If \texttt{BKMCriterionSmooth} holds, then Form~B per solution holds if and only if the analytic bridge statement holds.
 \end{theorem}
 ```
 
 ```
-A companion Lean theorem, \texttt{formB\_Hs\_bound}, gives a direct \(H^s\)-style bound under the additional named hypothesis \texttt{KatoPonceEnergy} (a cited Kato--Ponce energy inequality on genuine solutions, not proved in Lean): on \([0,T]\),
+A companion Lean theorem, \texttt{formB\_Hs\_bound}, gives a direct \(H^s\)-style bound under the additional named hypothesis \texttt{KatoPonceEnergy} (a cited Kato--Ponce energy inequality on genuine solutions, not proved in Lean): if Form~B per solution and \texttt{BKMCriterionSmooth} hold, then for every smooth, periodic, divergence-free initial datum \(\uvec_0\), every maximal classical solution and every \(T>0\) there is a real number \(C\) such that on \([0,T]\),
 \[
-\texttt{HsR}(s,\uvec(t))\le \texttt{HsR}(s,\uvec_0)\exp\bigl(C_s\max(C_\star(T),0)\bigr).
+\texttt{HsR}(s,\uvec(t))\le \texttt{HsR}(s,\uvec_0)\exp\bigl(C_s\max(C,0)\bigr).
 \]
 The content of that bound for a zero dummy norm is trivial (\texttt{kp\_trivial}); its intended content is for a true \(H^s\) norm, which Mathlib does not yet supply on \(\T^3\).
 ```
@@ -64,7 +88,7 @@ The content of that bound for a zero dummy norm is trivial (\texttt{kp\_trivial}
 ## Vacuity note
 
 - Path: `paper/vacuity-audit/vacuity_audit.tex`
-- SHA-256: `257ae064898a8451dc7fad4fd1fa558aaa51320e8ca54358c4e6c02e4df1e1a2`
+- SHA-256: `a30f0f15d65e4cf041b037a74f99eec3033b48984310c0126ee7bdf1f14fbf73`
 - Additional lock `vacuity-audit`: every theorem and proposition the note states.
 
 Verbatim locked quotes:
@@ -118,25 +142,57 @@ If $\Tstar=\top$ then $\int_{[0,T)}\|\nabla u(t)\|_\infty\,dt<\infty$ for every 
 ```
 
 ```
-\begin{definition}[\lean{BKMCriterion}, cited]
+\begin{definition}[\lean{BKMCriterion}]
 For every maximal classical solution with $\Tstar\neq\top$:
 $\int_{[0,\Tstar)}\|\nabla u(t)\|_\infty\,dt = \infty$.
 \end{definition}
 ```
 
 ```
+\begin{theorem}[\lean{not\_BKMCriterion}]
+\lean{BKMCriterion} is false.
+\end{theorem}
+```
+
+```
+\begin{definition}[\lean{BKMCriterionSmooth}, cited]
+For every smooth, periodic, divergence-free $u_0$ and every maximal classical solution
+with $\Tstar\neq\top$: $\int_{[0,\Tstar)}\|\nabla u(t)\|_\infty\,dt = \infty$.
+\end{definition}
+```
+
+```
+\begin{theorem}[\lean{not\_hypothesisB}]
+For every $C_\star$, Hypothesis~B (a uniform bound
+$\int_{[0,T)\cap L}\|\nabla u\|_\infty\le C_\star(T)$ over all solutions and all $T>0$)
+fails.
+\end{theorem}
+```
+
+```
+\begin{definition}[\lean{FormBPerSolution}]
+For every $\nu>0$, every smooth, periodic, divergence-free $u_0$, every maximal classical
+solution and every $T>0$ there is a real $C$ with
+$\int_{[0,T)\cap L}\|\nabla u\|_\infty\le C$.
+\end{definition}
+```
+
+```
 \begin{theorem}[conditional; proved in Lean]\leavevmode
 \begin{enumerate}
-\item \lean{gradIntegral\_finite\_implies\_global}: BKM and finiteness of
+\item \lean{gradIntegral\_finite\_implies\_global}: \lean{BKMCriterionSmooth}, a smooth,
+periodic, divergence-free $u_0$ and finiteness of
 $\int_{[0,T)\cap L}\|\nabla u\|_\infty$ for all $T>0$ imply $\Tstar=\top$.
-\item \lean{clayB\_iff\_gradIntegral\_finite}: under BKM, $\Tstar=\top$ iff those
-integrals are finite for all $T>0$.
-\item \lean{formB\_implies\_clayB}, \lean{analyticBridge\_of\_formB}: Hypothesis~B
-(a uniform bound $\int_{[0,T)\cap L}\|\nabla u\|_\infty\le C_\star(T)$ over all
-solutions) and BKM imply every maximal solution is global.
+\item \lean{clayB\_iff\_gradIntegral\_finite}: under \lean{BKMCriterionSmooth}, for a
+smooth, periodic, divergence-free $u_0$, $\Tstar=\top$ iff those integrals are finite
+for all $T>0$.
+\item \lean{formB\_implies\_clayB}, \lean{analyticBridge\_of\_formB}: Form~B per solution
+and \lean{BKMCriterionSmooth} imply that every maximal solution with smooth, periodic,
+divergence-free data is global.
 \item \lean{formB\_Hs\_bound}: adding the cited Kato--Ponce inequality
 $\|u(t)\|_{H^s}\le\|u_0\|_{H^s}+\int_0^t C_s\|\nabla u\|_\infty\|u\|_{H^s}$
-gives $\|u(t)\|_{H^s}\le\|u_0\|_{H^s}\exp(C_s\max(C_\star(T),0))$ on $[0,T]$.
+gives, for smooth, periodic, divergence-free $u_0$ and every $T>0$, a real $C$ with
+$\|u(t)\|_{H^s}\le\|u_0\|_{H^s}\exp(C_s\max(C,0))$ on $[0,T]$.
 \end{enumerate}
 \end{theorem}
 ```
@@ -152,13 +208,13 @@ $\Tstar=1$, $\|\omega\|_\infty(t)=\|S\|_\infty(t)=(1-t)^{-1}$ satisfies every fi
 ## Three Pillars note
 
 - Path: `paper/Three_Pillars_NS.tex`
-- SHA-256: `6d3d04b27fddb11547df6a72a08473eb281618957258ec06f8ac01705fb7d8b4`
-- Additional lock `three-pillars`: `ClassicalNS.analyticBridge_of_formB_forall`
+- SHA-256: `e98a58c50ee3d13ade6045535e13121afb23136cdedda616981c03efc2b5c83e`
+- Additional lock `three-pillars`: `ClassicalNS.analyticBridge_iff_formB`
 
-Verbatim locked quotes:
+Verbatim locked quote:
 
 ```
-\begin{theorem}[Conditional implication]\label{thm:conditional}
-For every bound \(C_\star:\mathbb{R}\to\mathbb{R}\), if Lean's \texttt{HypothesisB} holds for \(C_\star\) and if Lean's \texttt{BKMCriterion} holds, then for every viscosity \(\nu>0\) and every smooth, periodic, divergence-free initial datum, every maximal classical solution (an object of type \texttt{NSSolution}) is global (\(T^\star=\top\)) and has finite \(\int_0^T\|\nabla\mathbf{u}(t)\|_{L^\infty}\,dt\) for every finite \(T>0\).
+\begin{theorem}[Conditional equivalence]\label{thm:conditional}
+Suppose Lean's \texttt{BKMCriterionSmooth} holds: for every viscosity \(\nu\) and every smooth, periodic, divergence-free initial datum, every maximal classical solution (an object of type \texttt{NSSolution}) with \(T^\star\neq\top\) has \(\int_{[0,T^\star)}^\texttt{-}\texttt{ENNReal.ofReal}(\texttt{gradLinf}(\mathbf{u}(t)))\,dt=\top\). Then the following are equivalent: (a) for every viscosity \(\nu>0\), every smooth, periodic, divergence-free initial datum, every maximal classical solution and every \(T>0\), there is a real number \(C\) with \(\texttt{gradIntegral}(\mathrm{sol},T)\le\texttt{ENNReal.ofReal}(C)\); (b) for every viscosity \(\nu>0\) and every smooth, periodic, divergence-free initial datum, every maximal classical solution is global (\(T^\star=\top\)) and has \(\texttt{gradIntegral}(\mathrm{sol},T)<\top\) for every \(T>0\).
 \end{theorem}
 ```

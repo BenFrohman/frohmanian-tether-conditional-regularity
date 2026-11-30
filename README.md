@@ -24,7 +24,7 @@ Clay Millennium Problem on Navier–Stokes existence and smoothness.
 
 | Component | Scope | Status |
 |---|---|---|
-| Theorem A: Beale–Kato–Majda continuation | Arbitrary data, u₀ ∈ Hˢ(T³), s > 5/2 | **Conditional, one-directional.** For each finite T, ∫₀ᵀ ‖S(t)‖_{L^∞} dt < ∞ ⇒ T* > T. Conditional on Form B / Hypothesis B. |
+| Theorem A: Beale–Kato–Majda continuation | Arbitrary data, u₀ ∈ Hˢ(T³), s > 5/2 | **Conditional, one-directional.** For each finite T, ∫₀ᵀ ‖S(t)‖_{L^∞} dt < ∞ ⇒ T* > T. Cited, not proved in Lean (`BKMCriterionSmooth`). |
 | Theorem B: Kato local existence | Arbitrary data, u₀ ∈ Hˢ(T³), s > 5/2 | **Unconditional, local.** Unique solution on [0, T_loc] with T_loc ≥ 1/(C_s ‖u₀‖_{Hˢ}) (Kato–Ponce commutator, mollified/Galerkin construction with Aubin–Lions, L² uniqueness by Grönwall). |
 | Theorem C: Fujita–Kato small data | ‖u₀‖_{Ḣ^{1/2}} ≤ εν | **Unconditional, small-data global** (T* = ∞). |
 | Metriplectic geometry | Phase-space completion | **Exact / canonical.** Arnold Lie–Poisson bracket (Jacobi identity cited: Arnold 1966; Marsden–Weinstein 1983; Arnold–Khesin 1998) plus the symmetric tether B(F,G) with B(F,H) ≡ 0. |
@@ -86,23 +86,29 @@ solution object that **requires** the equations:
   `div u = 0`; and `∂ₜuⱼ = νΔuⱼ − (u·∇)uⱼ − ∂ⱼp` pointwise on `(0, T⋆)`, with `ν > 0`.
   **Maximality:** no classical solution on a strictly longer interval agrees with `u`
   on `[0, T⋆)`. `‖∇u‖_∞` is a real definition (sup of `‖Du‖` over the period cell).
-- **Cited hypotheses (named, not proved):** `BKMCriterion` (finite `T⋆` ⇒
-  `∫₀^{T⋆}‖∇u‖_∞ = ∞`; Beale–Kato–Majda 1984 / Kato) and `KatoPonceEnergy`, where
-  the `Hˢ` norm is an explicitly documented parameter `HsR` (Mathlib has no Sobolev
-  spaces on `T³`). `HypothesisB` is a Clay-strength assumption whose truth is open.
+- **Cited hypotheses (named, not proved):** `BKMCriterionSmooth` (for smooth, periodic,
+  divergence-free `u₀`: finite `T⋆` ⇒ `∫₀^{T⋆}‖∇u‖_∞ = ∞`; Beale–Kato–Majda 1984 / Kato)
+  and `KatoPonceEnergy`, where the `Hˢ` norm is an explicitly documented parameter `HsR`
+  (Mathlib has no Sobolev spaces on `T³`). `FormBPerSolution` (every smooth periodic
+  divergence-free solution has `∫₀ᵀ‖∇u‖_∞` bounded by a real number for each `T > 0`)
+  is open.
+- **Refuted, kernel-checked:** `not_BKMCriterion` (the earlier `BKMCriterion`, over all
+  data, is false: a zero-lifespan solution with non-periodic data) and `not_hypothesisB`
+  (`HypothesisB C⋆` is false for every `C⋆`: decaying shear flows).
 - **Non-vacuity, proved:** `zeroSolution` / `constSolution` are genuine global
   solutions (`nonempty_NSSolution_zero`); `old_counterexample_invalid` (the zero field
   with `T⋆ = 1` is not an `NSSolution`); `zero_field_is_global`;
   `linear_in_time_not_NS` (the momentum equation really constrains).
 - **Proved with genuine content:** `global_implies_gradIntegral_finite`,
-  `gradLinf_continuousOn`; **conditional** on the cited hypotheses:
-  `clayB_iff_gradIntegral_finite`, `formB_implies_clayB`, `analyticBridge_of_formB`,
-  `formB_Hs_bound`.
-- **OPEN:** `ClassicalNSOpenTarget.lean` states `ClassicalNS.analytic_bridge_unconditional
-  : AnalyticBridgeStatement` (every maximal classical solution is global, with finite
-  `∫₀ᵀ‖∇u‖_∞`). Modulo standard local existence/uniqueness facts (not formalized) this
-  is Clay Millennium Problem (B). It has exactly one intentional `sorry`, is excluded
-  from the forbidden-token scan and from every axiom audit, and is **not claimed**.
+  `gradLinf_continuousOn`, `formB_of_analyticBridge`; **conditional** on the cited
+  hypotheses: `gradIntegral_finite_implies_global`, `clayB_iff_gradIntegral_finite`,
+  `formB_implies_clayB`, `analyticBridge_of_formB`, `formB_Hs_bound`, and Theorem A
+  `analyticBridge_iff_formB : BKMCriterionSmooth → (FormBPerSolution ↔ AnalyticBridgeStatement)`.
+- **OPEN:** `ClassicalNSOpenTarget.lean` records `ClassicalNS.analytic_bridge_unconditional_Statement
+  := AnalyticBridgeStatement` (every maximal classical solution is global, with finite
+  `∫₀ᵀ‖∇u‖_∞`) as a `Prop`. Modulo standard local existence/uniqueness facts (not
+  formalized) this is Clay Millennium Problem (B). It is a statement only, has no proof,
+  is part of every scan, and is **not claimed**.
 
 `FrohmanianTetherConditional/FrohmanianTripleArchitectureLifespan.lean` gives the
 lifespan-corrected `NavierStokesUnifiedData` (regularity only on `[0, T⋆)`,

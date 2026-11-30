@@ -46,6 +46,8 @@ def locks : List (String × Name) :=
    ("formB_clay", `ClassicalNS.formB_implies_clayB),
    ("formB_bridge", `ClassicalNS.analyticBridge_of_formB),
    ("formB_Hs", `ClassicalNS.formB_Hs_bound),
+   ("bkm_false", `ClassicalNS.not_BKMCriterion),
+   ("hypB_false", `ClassicalNS.not_hypothesisB),
    ("clay_not_auto", `FrohmanianTripleArchitectureLifespan.clayStatementB_not_automatic),
    ("hyp_not_auto", `FrohmanianTripleArchitectureLifespan.hypothesisB_not_automatic),
    ("old_triv_fails", `FrohmanianTripleArchitectureLifespan.old_trivialization_fails)]

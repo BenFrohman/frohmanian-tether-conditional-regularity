@@ -1,0 +1,5 @@
+TRUTH GATE STATIC: additional lock vacuity-audit: claims ['target_false', 'bkm_empty', 'hypB_holds', 'clayB_holds', 'const_ns', 'nonempty_zero', 'zero_global', 'old_invalid', 'linear_not', 'grad_cont', 'glob_fin', 'fin_glob', 'clay_iff', 'formB_clay', 'formB_bridge', 'formB_Hs', 'bkm_false', 'hypB_false', 'clay_not_auto', 'hyp_not_auto', 'old_triv_fails'] checked
+TRUTH GATE STATIC: additional lock three-pillars: claims ['conditional'] checked
+TRUTH GATE STATIC: additional lock unified-formB-Hs: claims ['hsbound'] checked
+TRUTH GATE STATIC: scanned roots ['FrohmanianTetherConditional'] (no file is exempt); 0 forbidden tokens
+TRUTH GATE STATIC PASS

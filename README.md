@@ -1,6 +1,7 @@
 # Frohmanian Tether: Conditional Continuation and Small-Data Regularity for 3D Navier–Stokes on T³
 
-[![Lean build and kernel check](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/lean.yml/badge.svg)](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/lean.yml)
+[![Lean build and kernel check](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/lean.yml) [![Kernel certificate](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/lean-header.yml) [![truth-gate](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/workflows/truth-gate.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24080834.svg)](https://doi.org/10.5281/zenodo.24080834) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
 Companion repository for two published preprint drafts by Benjamin Stanley
 Frohman:
@@ -13,7 +14,14 @@ Frohman:
   Continuation Criterion* (Three Pillars draft),
   DOI [10.5281/zenodo.24080310](https://doi.org/10.5281/zenodo.24080310).
 
-> **Status:** the two Zenodo records above are published. The `paper/`
+This repository itself is archived on Zenodo as *Conditional Continuation and Small-Data
+Regularity for 3D Navier–Stokes on 𝕋³, with the Frohmanian Symplectic Tether as a Metric
+(Non-Poisson) Correction*, DOI [10.5281/zenodo.24080834](https://doi.org/10.5281/zenodo.24080834)
+(concept DOI [10.5281/zenodo.24080833](https://doi.org/10.5281/zenodo.24080833)). Concept DOIs of the
+two papers: [10.5281/zenodo.24079622](https://doi.org/10.5281/zenodo.24079622) and
+[10.5281/zenodo.24080309](https://doi.org/10.5281/zenodo.24080309).
+
+> **Status:** the Zenodo records above are published. The `paper/`
 > directory holds the LaTeX sources and PDFs (MD5s listed in
 > `paper/README.md`).
 

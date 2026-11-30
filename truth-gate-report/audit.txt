@@ -1,0 +1,14 @@
+warning: mathlib: repository '/workspace/ns-fix/ctcr/.lake/packages/mathlib' has local changes
+AXIOMS TruthGate.formal_claim: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGate.paper_claim: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGate.intended_correspondence: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGate.formal_claim_holds: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGate.paper_claim_holds: [propext, Classical.choice, Quot.sound]
+AXIOMS ClassicalNS.analyticBridge_iff_formB: [propext, Classical.choice, Quot.sound]
+AXIOMS ClassicalNS.not_hypothesisB: [propext, Classical.choice, Quot.sound]
+AXIOMS ClassicalNS.not_BKMCriterion: [propext, Classical.choice, Quot.sound]
+TRUTH GATE AUDIT PASS: main theorems [ClassicalNS.analyticBridge_iff_formB,
+ ClassicalNS.not_hypothesisB,
+ ClassicalNS.not_BKMCriterion]; formal_claim ↔ paper_claim locked, standard axioms only
+'TruthGate.intended_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruthGate.paper_claim_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

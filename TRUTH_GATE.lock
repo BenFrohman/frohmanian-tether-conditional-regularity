@@ -2,7 +2,7 @@
   "semantics_file": "FrohmanianTetherConditional/Semantics.lean",
   "semantics_module": "FrohmanianTetherConditional.Semantics",
   "paper_path": "paper/Frohmanian_Tether_Unified.tex",
-  "paper_sha256": "b6052bfd1ca58b03252566f8e877309464330dcd595abb98ce74765b794f1d6f",
+  "paper_sha256": "952eff8ad84bf7910ec13354b47732166b08e8ec722c43fb5b0a3558f79995e7",
   "main_theorems": [
     "ClassicalNS.analyticBridge_iff_formB",
     "ClassicalNS.not_hypothesisB",
@@ -109,7 +109,7 @@
       "semantics_module": "FrohmanianTetherConditional.SemanticsPillars",
       "audit_file": "scripts/TruthGateAuditPillars.lean",
       "paper_path": "paper/Three_Pillars_NS.tex",
-      "paper_sha256": "ccb99cbaabd23f8e9b8181ac915043c6ba41249b4fba47f153c22f32292f7c8f",
+      "paper_sha256": "e98a58c50ee3d13ade6045535e13121afb23136cdedda616981c03efc2b5c83e",
       "claims": [
         "conditional"
       ],
@@ -134,7 +134,7 @@
       "semantics_module": "FrohmanianTetherConditional.SemanticsUnifiedHs",
       "audit_file": "scripts/TruthGateAuditUnifiedHs.lean",
       "paper_path": "paper/Frohmanian_Tether_Unified.tex",
-      "paper_sha256": "b6052bfd1ca58b03252566f8e877309464330dcd595abb98ce74765b794f1d6f",
+      "paper_sha256": "952eff8ad84bf7910ec13354b47732166b08e8ec722c43fb5b0a3558f79995e7",
       "claims": [
         "hsbound"
       ],

@@ -10,7 +10,7 @@ import FrohmanianTetherConditional.HypothesisBRefutation
 # Truth Gate: semantics lock (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/Frohmanian_Tether_Unified.tex
-PAPER_SHA256: b6052bfd1ca58b03252566f8e877309464330dcd595abb98ce74765b794f1d6f
+PAPER_SHA256: 952eff8ad84bf7910ec13354b47732166b08e8ec722c43fb5b0a3558f79995e7
 PAPER_SECTION: Section 2 "The Lean hypotheses and the certified implication", Definitions def:hypB, def:bkmAll, def:bkm, def:formB, def:bridge, Proposition prop:false and Theorem thm:A
 
 Locked paper claims: Theorem `thm:A` ("Conditional equivalence") and Proposition `prop:false`,

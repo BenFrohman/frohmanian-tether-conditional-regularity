@@ -10,7 +10,7 @@ import FrohmanianTetherConditional.ClassicalNS
 # Truth Gate: lock for the companion `formB_Hs_bound` paragraph of the Unified paper
 
 PAPER_PATH: paper/Frohmanian_Tether_Unified.tex
-PAPER_SHA256: b6052bfd1ca58b03252566f8e877309464330dcd595abb98ce74765b794f1d6f
+PAPER_SHA256: 952eff8ad84bf7910ec13354b47732166b08e8ec722c43fb5b0a3558f79995e7
 PAPER_SECTION: Section 2 "The Lean hypotheses and the certified implication", the companion paragraph on formB_Hs_bound
 
 PAPER_QUOTE_BEGIN

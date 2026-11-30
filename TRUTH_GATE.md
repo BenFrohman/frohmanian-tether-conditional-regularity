@@ -15,7 +15,7 @@ not a theorem of this development. Clay Millennium Problem Statement (B) remains
 ## Unified paper
 
 - Path: `paper/Frohmanian_Tether_Unified.tex`
-- SHA-256: `b6052bfd1ca58b03252566f8e877309464330dcd595abb98ce74765b794f1d6f`
+- SHA-256: `952eff8ad84bf7910ec13354b47732166b08e8ec722c43fb5b0a3558f79995e7`
 - Main theorems: `ClassicalNS.analyticBridge_iff_formB`, `ClassicalNS.not_hypothesisB`, `ClassicalNS.not_BKMCriterion`
 - Companion theorem (additional lock `unified-formB-Hs`): `ClassicalNS.formB_Hs_bound`
 
@@ -208,7 +208,7 @@ $\Tstar=1$, $\|\omega\|_\infty(t)=\|S\|_\infty(t)=(1-t)^{-1}$ satisfies every fi
 ## Three Pillars note
 
 - Path: `paper/Three_Pillars_NS.tex`
-- SHA-256: `ccb99cbaabd23f8e9b8181ac915043c6ba41249b4fba47f153c22f32292f7c8f`
+- SHA-256: `e98a58c50ee3d13ade6045535e13121afb23136cdedda616981c03efc2b5c83e`
 - Additional lock `three-pillars`: `ClassicalNS.analyticBridge_iff_formB`
 
 Verbatim locked quote:

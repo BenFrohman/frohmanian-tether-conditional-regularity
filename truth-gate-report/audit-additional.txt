@@ -1,0 +1,8 @@
+warning: mathlib: repository '/workspace/ns-fix/ctcr/.lake/packages/mathlib' has local changes
+AXIOMS TruthGateUnifiedHs.formal_claim_hsbound: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGateUnifiedHs.paper_claim_hsbound: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGateUnifiedHs.intended_correspondence_hsbound: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGateUnifiedHs.formal_claim_hsbound_holds: [propext, Classical.choice, Quot.sound]
+AXIOMS TruthGateUnifiedHs.paper_claim_hsbound_holds: [propext, Classical.choice, Quot.sound]
+AXIOMS ClassicalNS.formB_Hs_bound: [propext, Classical.choice, Quot.sound]
+TRUTH GATE AUDIT PASS (Unified companion formB_Hs_bound): [ClassicalNS.formB_Hs_bound]; formal_claim_X ↔ paper_claim_X locked, standard axioms only

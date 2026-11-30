@@ -10,7 +10,7 @@ import FrohmanianTetherConditional.ClassicalNS
 # Truth Gate: semantics lock for the Three Pillars note (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/Three_Pillars_NS.tex
-PAPER_SHA256: ccb99cbaabd23f8e9b8181ac915043c6ba41249b4fba47f153c22f32292f7c8f
+PAPER_SHA256: e98a58c50ee3d13ade6045535e13121afb23136cdedda616981c03efc2b5c83e
 PAPER_SECTION: Section 1 "The Lean-certified equivalence", Theorem thm:conditional
 
 Locked paper claim: Theorem `thm:conditional` ("Conditional equivalence"). The

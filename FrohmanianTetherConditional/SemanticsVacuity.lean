@@ -6,13 +6,14 @@ Authors: Benjamin Stanley Frohman
 
 import FrohmanianTetherConditional.AnalyticBridgeRefutation
 import FrohmanianTetherConditional.ClassicalNS
+import FrohmanianTetherConditional.HypothesisBRefutation
 import FrohmanianTetherConditional.FrohmanianTripleArchitectureLifespan
 
 /-!
 # Truth Gate: semantics lock for the Vacuity note (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/vacuity-audit/vacuity_audit.tex
-PAPER_SHA256: 257ae064898a8451dc7fad4fd1fa558aaa51320e8ca54358c4e6c02e4df1e1a2
+PAPER_SHA256: a30f0f15d65e4cf041b037a74f99eec3033b48984310c0126ee7bdf1f14fbf73
 PAPER_SECTION: Sections 3--5, the stated theorems, propositions and the lemma on gradLinf
 
 Locked paper claims: every theorem and proposition the Vacuity note states, independently
@@ -67,25 +68,57 @@ If $\Tstar=\top$ then $\int_{[0,T)}\|\nabla u(t)\|_\infty\,dt<\infty$ for every 
 PAPER_QUOTE_END
 
 PAPER_QUOTE_BEGIN
-\begin{definition}[\lean{BKMCriterion}, cited]
+\begin{definition}[\lean{BKMCriterion}]
 For every maximal classical solution with $\Tstar\neq\top$:
 $\int_{[0,\Tstar)}\|\nabla u(t)\|_\infty\,dt = \infty$.
 \end{definition}
 PAPER_QUOTE_END
 
 PAPER_QUOTE_BEGIN
+\begin{theorem}[\lean{not\_BKMCriterion}]
+\lean{BKMCriterion} is false.
+\end{theorem}
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\begin{definition}[\lean{BKMCriterionSmooth}, cited]
+For every smooth, periodic, divergence-free $u_0$ and every maximal classical solution
+with $\Tstar\neq\top$: $\int_{[0,\Tstar)}\|\nabla u(t)\|_\infty\,dt = \infty$.
+\end{definition}
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\begin{theorem}[\lean{not\_hypothesisB}]
+For every $C_\star$, Hypothesis~B (a uniform bound
+$\int_{[0,T)\cap L}\|\nabla u\|_\infty\le C_\star(T)$ over all solutions and all $T>0$)
+fails.
+\end{theorem}
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\begin{definition}[\lean{FormBPerSolution}]
+For every $\nu>0$, every smooth, periodic, divergence-free $u_0$, every maximal classical
+solution and every $T>0$ there is a real $C$ with
+$\int_{[0,T)\cap L}\|\nabla u\|_\infty\le C$.
+\end{definition}
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
 \begin{theorem}[conditional; proved in Lean]\leavevmode
 \begin{enumerate}
-\item \lean{gradIntegral\_finite\_implies\_global}: BKM and finiteness of
+\item \lean{gradIntegral\_finite\_implies\_global}: \lean{BKMCriterionSmooth}, a smooth,
+periodic, divergence-free $u_0$ and finiteness of
 $\int_{[0,T)\cap L}\|\nabla u\|_\infty$ for all $T>0$ imply $\Tstar=\top$.
-\item \lean{clayB\_iff\_gradIntegral\_finite}: under BKM, $\Tstar=\top$ iff those
-integrals are finite for all $T>0$.
-\item \lean{formB\_implies\_clayB}, \lean{analyticBridge\_of\_formB}: Hypothesis~B
-(a uniform bound $\int_{[0,T)\cap L}\|\nabla u\|_\infty\le C_\star(T)$ over all
-solutions) and BKM imply every maximal solution is global.
+\item \lean{clayB\_iff\_gradIntegral\_finite}: under \lean{BKMCriterionSmooth}, for a
+smooth, periodic, divergence-free $u_0$, $\Tstar=\top$ iff those integrals are finite
+for all $T>0$.
+\item \lean{formB\_implies\_clayB}, \lean{analyticBridge\_of\_formB}: Form~B per solution
+and \lean{BKMCriterionSmooth} imply that every maximal solution with smooth, periodic,
+divergence-free data is global.
 \item \lean{formB\_Hs\_bound}: adding the cited Kato--Ponce inequality
 $\|u(t)\|_{H^s}\le\|u_0\|_{H^s}+\int_0^t C_s\|\nabla u\|_\infty\|u\|_{H^s}$
-gives $\|u(t)\|_{H^s}\le\|u_0\|_{H^s}\exp(C_s\max(C_\star(T),0))$ on $[0,T]$.
+gives, for smooth, periodic, divergence-free $u_0$ and every $T>0$, a real $C$ with
+$\|u(t)\|_{H^s}\le\|u_0\|_{H^s}\exp(C_s\max(C,0))$ on $[0,T]$.
 \end{enumerate}
 \end{theorem}
 PAPER_QUOTE_END
@@ -312,187 +345,228 @@ theorem intended_correspondence_glob_fin :
   · intro h ν u0 sol hg T; exact h T ν u0 sol hg
 
 def formal_claim_fin_glob : Prop :=
-  ClassicalNS.BKMCriterion →
-    ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}
-      (sol : ClassicalNS.NSSolution ν u0),
-      (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤) → sol.Tstar = ⊤
+  ClassicalNS.BKMCriterionSmooth →
+    ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}, ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0), (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤) → sol.Tstar = ⊤
 
 def paper_claim_fin_glob : Prop :=
-  (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0),
+  (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ sol : ClassicalNS.NSSolution ν u0,
       (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
         sol.Tstar = ⊤) →
-    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0),
-      (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤) → sol.Tstar = ⊤
+    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0), (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤) → sol.Tstar = ⊤
 
 theorem intended_correspondence_fin_glob :
     formal_claim_fin_glob ↔ paper_claim_fin_glob := by
   constructor
-  · intro h hBKM' ν u0 sol hf
-    have bkm : ClassicalNS.BKMCriterion := fun {ν} {u0} sol' hne => by
+  · intro h hBKM' ν u0 hs hp hd sol hf
+    have bkm : ClassicalNS.BKMCriterionSmooth := fun {ν} {u0} hs' hp' hd' sol' hne => by
       by_contra hfin
-      exact hne (hBKM' ν u0 sol' hfin)
-    exact h bkm sol hf
-  · intro h bkm ν u0 sol hf
-    refine h ?_ ν u0 sol hf
-    intro ν' u0' sol' hfin
+      exact hne (hBKM' ν u0 hs' hp' hd' sol' hfin)
+    exact h bkm hs hp hd sol hf
+  · intro h bkm ν u0 hs hp hd sol hf
+    refine h ?_ ν u0 hs hp hd sol hf
+    intro ν' u0' hs' hp' hd' sol' hfin
     by_contra hne
-    exact hfin (bkm sol' hne)
+    exact hfin (bkm hs' hp' hd' sol' hne)
 
 def formal_claim_clay_iff : Prop :=
-  ClassicalNS.BKMCriterion →
-    ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}
-      (sol : ClassicalNS.NSSolution ν u0),
-      sol.Tstar = ⊤ ↔ ∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤
+  ClassicalNS.BKMCriterionSmooth →
+    ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}, ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0), sol.Tstar = ⊤ ↔ (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤)
 
 def paper_claim_clay_iff : Prop :=
-  (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0),
+  (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ sol : ClassicalNS.NSSolution ν u0,
       (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
         sol.Tstar = ⊤) →
-    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0),
-      (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤) ↔ sol.Tstar = ⊤
+    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0), (∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤) ↔ sol.Tstar = ⊤
 
 theorem intended_correspondence_clay_iff :
     formal_claim_clay_iff ↔ paper_claim_clay_iff := by
   constructor
-  · intro h hBKM' ν u0 sol
-    have bkm : ClassicalNS.BKMCriterion := fun {ν} {u0} sol' hne => by
+  · intro h hBKM' ν u0 hs hp hd sol
+    have bkm : ClassicalNS.BKMCriterionSmooth := fun {ν} {u0} hs' hp' hd' sol' hne => by
       by_contra hfin
-      exact hne (hBKM' ν u0 sol' hfin)
-    exact (h bkm sol).symm
-  · intro h bkm ν u0 sol
-    have hBKM' : ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-        (sol : ClassicalNS.NSSolution ν u0),
-        (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
-          sol.Tstar = ⊤ := by
-      intro ν' u0' sol' hfin
-      by_contra hne
-      exact hfin (bkm sol' hne)
-    exact (h hBKM' ν u0 sol).symm
+      exact hne (hBKM' ν u0 hs' hp' hd' sol' hfin)
+    exact (h bkm hs hp hd sol).symm
+  · intro h bkm ν u0 hs hp hd sol
+    refine (h ?_ ν u0 hs hp hd sol).symm
+    intro ν' u0' hs' hp' hd' sol' hfin
+    by_contra hne
+    exact hfin (bkm hs' hp' hd' sol' hne)
 
 def formal_claim_formB_clay : Prop :=
-  ∀ {C_star : ℝ → ℝ}, ClassicalNS.HypothesisB C_star → ClassicalNS.BKMCriterion →
-    ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}
-      (sol : ClassicalNS.NSSolution ν u0), sol.Tstar = ⊤
+  ClassicalNS.FormBPerSolution → ClassicalNS.BKMCriterionSmooth →
+    ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}, ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0), sol.Tstar = ⊤
 
 def paper_claim_formB_clay : Prop :=
-  ∀ (C_star : ℝ → ℝ),
-    (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
-      0 < T → ClassicalNS.gradIntegral sol T ≤ ENNReal.ofReal (C_star T)) →
-    (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0),
+  (∀ (ν : ℝ), 0 < ν → ∀ (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ (sol : ClassicalNS.NSSolution ν u0) (T : ℝ), 0 < T →
+      ∃ C : ℝ, ClassicalNS.gradIntegral sol T ≤ ENNReal.ofReal C) →
+  (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ sol : ClassicalNS.NSSolution ν u0,
       (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
         sol.Tstar = ⊤) →
-    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0), sol.Tstar = ⊤
+    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0), sol.Tstar = ⊤
 
 theorem intended_correspondence_formB_clay :
     formal_claim_formB_clay ↔ paper_claim_formB_clay := by
   constructor
-  · intro h C_star hB' hBKM' ν u0 sol
-    have hB : ClassicalNS.HypothesisB C_star := by
-      exact fun {ν} {u0} sol' T' hT' => hB' ν u0 sol' T' hT'
-    have bkm : ClassicalNS.BKMCriterion := by
-      exact fun {ν} {u0} sol' hne => by
-        by_contra hfin
-        exact hne (hBKM' ν u0 sol' hfin)
-    exact h hB bkm sol
-  · intro h C_star hB bkm ν u0 sol
-    refine h C_star ?_ ?_ ν u0 sol
-    · intro ν' u0' sol' T' hT'; exact hB sol' T' hT'
-    · intro ν' u0' sol' hfin; by_contra hne; exact hfin (bkm sol' hne)
+  · intro h hB' hBKM' ν u0 hs hp hd sol
+    have bkm : ClassicalNS.BKMCriterionSmooth := fun {ν} {u0} hs' hp' hd' sol' hne => by
+      by_contra hfin
+      exact hne (hBKM' ν u0 hs' hp' hd' sol' hfin)
+    exact h hB' bkm hs hp hd sol
+  · intro h hB bkm ν u0 hs hp hd sol
+    refine h hB ?_ ν u0 hs hp hd sol
+    intro ν' u0' hs' hp' hd' sol' hfin
+    by_contra hne
+    exact hfin (bkm hs' hp' hd' sol' hne)
 
 def formal_claim_formB_bridge : Prop :=
-  ∀ {C_star : ℝ → ℝ}, ClassicalNS.HypothesisB C_star → ClassicalNS.BKMCriterion →
-    ClassicalNS.AnalyticBridgeStatement
+  ClassicalNS.FormBPerSolution → ClassicalNS.BKMCriterionSmooth → ClassicalNS.AnalyticBridgeStatement
 
 def paper_claim_formB_bridge : Prop :=
-  ∀ (C_star : ℝ → ℝ),
-    (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
-      0 < T → ClassicalNS.gradIntegral sol T ≤ ENNReal.ofReal (C_star T)) →
-    (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-      (sol : ClassicalNS.NSSolution ν u0),
+  (∀ (ν : ℝ), 0 < ν → ∀ (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ (sol : ClassicalNS.NSSolution ν u0) (T : ℝ), 0 < T →
+      ∃ C : ℝ, ClassicalNS.gradIntegral sol T ≤ ENNReal.ofReal C) →
+  (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ sol : ClassicalNS.NSSolution ν u0,
       (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
         sol.Tstar = ⊤) →
-    ∀ (ν : ℝ), 0 < ν → ∀ (u0 : ClassicalNS.E3 → ClassicalNS.E3),
-      ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
-      ∀ sol : ClassicalNS.NSSolution ν u0,
-        sol.Tstar = ⊤ ∧ ∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤
+  (∀ (ν : ℝ), 0 < ν → ∀ (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+    ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+    ∀ sol : ClassicalNS.NSSolution ν u0,
+      sol.Tstar = ⊤ ∧ ∀ T : ℝ, 0 < T → ClassicalNS.gradIntegral sol T < ⊤)
 
 theorem intended_correspondence_formB_bridge :
     formal_claim_formB_bridge ↔ paper_claim_formB_bridge := by
   constructor
-  · intro h C_star hB' hBKM'
-    have hB : ClassicalNS.HypothesisB C_star := by
-      exact fun {ν} {u0} sol' T' hT' => hB' ν u0 sol' T' hT'
-    have bkm : ClassicalNS.BKMCriterion := by
-      exact fun {ν} {u0} sol' hne => by
-        by_contra hfin
-        exact hne (hBKM' ν u0 sol' hfin)
-    exact h hB bkm
-  · intro h C_star hB bkm
-    refine h C_star ?_ ?_
-    · intro ν' u0' sol' T' hT'; exact hB sol' T' hT'
-    · intro ν' u0' sol' hfin; by_contra hne; exact hfin (bkm sol' hne)
+  · intro h hB' hBKM'
+    have bkm : ClassicalNS.BKMCriterionSmooth := fun {ν} {u0} hs' hp' hd' sol' hne => by
+      by_contra hfin
+      exact hne (hBKM' ν u0 hs' hp' hd' sol' hfin)
+    exact h hB' bkm
+  · intro h hB bkm
+    refine h hB ?_
+    intro ν' u0' hs' hp' hd' sol' hfin
+    by_contra hne
+    exact hfin (bkm hs' hp' hd' sol' hne)
 
 def formal_claim_formB_Hs : Prop :=
-  ∀ {HsR : ℝ → (ClassicalNS.E3 → ClassicalNS.E3) → ℝ} {s C_s : ℝ},
-    ClassicalNS.KatoPonceEnergy HsR s C_s →
-    ∀ {C_star : ℝ → ℝ}, ClassicalNS.HypothesisB C_star → ClassicalNS.BKMCriterion →
-      ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}
-        (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
-        0 < T → ∀ t ∈ Icc 0 T,
-          HsR s (sol.u t) ≤ HsR s u0 * Real.exp (C_s * max (C_star T) 0)
+  ∀ {HsR : ℝ → (ClassicalNS.E3 → ClassicalNS.E3) → ℝ} {s C_s : ℝ}, ClassicalNS.KatoPonceEnergy HsR s C_s →
+    ClassicalNS.FormBPerSolution → ClassicalNS.BKMCriterionSmooth →
+      ∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}, ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+        (∀ x, ClassicalNS.divergence u0 x = 0) →
+        ∀ (sol : ClassicalNS.NSSolution ν u0) (T : ℝ), 0 < T →
+          ∃ C : ℝ, ∀ t ∈ Icc 0 T, HsR s (sol.u t) ≤ HsR s u0 * Real.exp (C_s * max C 0)
 
 def paper_claim_formB_Hs : Prop :=
   ∀ (HsR : ℝ → (ClassicalNS.E3 → ClassicalNS.E3) → ℝ) (s C_s : ℝ),
     (∀ f, 0 ≤ HsR s f) → 0 ≤ C_s →
-    (∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}
-      (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
+    (∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3} (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
       0 ≤ T → ENNReal.ofReal T < sol.Tstar →
         ContinuousOn (fun t => HsR s (sol.u t)) (Icc 0 T)) →
-    (∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3}
-      (sol : ClassicalNS.NSSolution ν u0) (t : ℝ),
+    (∀ {ν : ℝ} {u0 : ClassicalNS.E3 → ClassicalNS.E3} (sol : ClassicalNS.NSSolution ν u0) (t : ℝ),
       t ∈ ClassicalNS.lifespan sol.Tstar →
         HsR s (sol.u t) ≤
-          HsR s u0 + ∫ τ in (0 : ℝ)..t,
-            C_s * ClassicalNS.gradLinf (sol.u τ) * HsR s (sol.u τ)) →
-    ∀ (C_star : ℝ → ℝ),
-      (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-        (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
-        0 < T → ClassicalNS.gradIntegral sol T ≤ ENNReal.ofReal (C_star T)) →
-      (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-        (sol : ClassicalNS.NSSolution ν u0),
+          HsR s u0 + ∫ τ in (0 : ℝ)..t, C_s * ClassicalNS.gradLinf (sol.u τ) * HsR s (sol.u τ)) →
+    (∀ (ν : ℝ), 0 < ν → ∀ (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+      ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0) (T : ℝ), 0 < T →
+        ∃ C : ℝ, ClassicalNS.gradIntegral sol T ≤ ENNReal.ofReal C) →
+    (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+      ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ sol : ClassicalNS.NSSolution ν u0,
         (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
           sol.Tstar = ⊤) →
-      ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3)
-        (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
-        0 < T → ∀ t : ℝ, 0 ≤ t ∧ t ≤ T →
-          HsR s (sol.u t) ≤ HsR s u0 * Real.exp (C_s * max (C_star T) 0)
+    ∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 → ClassicalNS.IsPeriodic u0 →
+      (∀ x, ClassicalNS.divergence u0 x = 0) →
+      ∀ (sol : ClassicalNS.NSSolution ν u0) (T : ℝ), 0 < T →
+        ∃ C : ℝ, ∀ t : ℝ, 0 ≤ t ∧ t ≤ T →
+          HsR s (sol.u t) ≤ HsR s u0 * Real.exp (C_s * max C 0)
 
 theorem intended_correspondence_formB_Hs :
     formal_claim_formB_Hs ↔ paper_claim_formB_Hs := by
   constructor
-  · intro hf HsR s C_s hnn hC hcont hE C_star hB' hBKM' ν u0 sol T hTpos t ht
+  · intro hf HsR s C_s hnn hC hcont hE hB' hBKM' ν u0 hs hp hd sol T hTpos
     have kp : ClassicalNS.KatoPonceEnergy HsR s C_s :=
       { HsR_nonneg := hnn, C_s_nonneg := hC, HsR_cont := hcont, energy := hE }
-    have hB : ClassicalNS.HypothesisB C_star := by
-      exact fun {ν} {u0} sol' T' hT' => hB' ν u0 sol' T' hT'
-    have bkm : ClassicalNS.BKMCriterion := by
-      exact fun {ν} {u0} sol' hne => by
-        by_contra hfin
-        exact hne (hBKM' ν u0 sol' hfin)
-    exact hf kp hB bkm sol T hTpos t ⟨ht.1, ht.2⟩
-  · intro hp HsR s C_s kp C_star hB bkm ν u0 sol T hTpos t ht
-    refine hp HsR s C_s kp.HsR_nonneg kp.C_s_nonneg kp.HsR_cont kp.energy C_star ?_ ?_
-        ν u0 sol T hTpos t ⟨ht.1, ht.2⟩
-    · intro ν' u0' sol' T' hT'; exact hB sol' T' hT'
-    · intro ν' u0' sol' hfin; by_contra hne; exact hfin (bkm sol' hne)
+    have bkm : ClassicalNS.BKMCriterionSmooth := fun {ν} {u0} hs' hp' hd' sol' hne => by
+      by_contra hfin
+      exact hne (hBKM' ν u0 hs' hp' hd' sol' hfin)
+    obtain ⟨C, hCb⟩ := hf kp hB' bkm hs hp hd sol T hTpos
+    exact ⟨C, fun t ht => hCb t ⟨ht.1, ht.2⟩⟩
+  · intro hpc HsR s C_s kp hB bkm ν u0 hs hp hd sol T hTpos
+    have hBKM' : (∀ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3), ContDiff ℝ ∞ u0 →
+          ClassicalNS.IsPeriodic u0 → (∀ x, ClassicalNS.divergence u0 x = 0) →
+          ∀ sol : ClassicalNS.NSSolution ν u0,
+            (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤ →
+              sol.Tstar = ⊤) := by
+      intro ν' u0' hs' hp' hd' sol' hfin
+      by_contra hne
+      exact hfin (bkm hs' hp' hd' sol' hne)
+    obtain ⟨C, hCb⟩ := hpc HsR s C_s kp.HsR_nonneg kp.C_s_nonneg kp.HsR_cont kp.energy hB hBKM'
+      ν u0 hs hp hd sol T hTpos
+    exact ⟨C, fun t ht => hCb t ⟨ht.1, ht.2⟩⟩
+
+
+def formal_claim_bkm_false : Prop :=
+  ¬ ClassicalNS.BKMCriterion
+
+def paper_claim_bkm_false : Prop :=
+  ∃ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3) (sol : ClassicalNS.NSSolution ν u0),
+    sol.Tstar ≠ ⊤ ∧
+      (∫⁻ t in Ico 0 sol.Tstar.toReal, ENNReal.ofReal (ClassicalNS.gradLinf (sol.u t))) ≠ ⊤
+
+theorem intended_correspondence_bkm_false :
+    formal_claim_bkm_false ↔ paper_claim_bkm_false := by
+  constructor
+  · intro h
+    by_contra hne
+    apply h
+    intro ν u0 sol hT
+    by_contra hfin
+    exact hne ⟨ν, u0, sol, hT, hfin⟩
+  · rintro ⟨ν, u0, sol, hT, hfin⟩ bkm
+    exact hfin (bkm sol hT)
+
+def formal_claim_hypB_false : Prop :=
+  ∀ C_star : ℝ → ℝ, ¬ ClassicalNS.HypothesisB C_star
+
+def paper_claim_hypB_false : Prop :=
+  ∀ C_star : ℝ → ℝ, ∃ (ν : ℝ) (u0 : ClassicalNS.E3 → ClassicalNS.E3) (sol : ClassicalNS.NSSolution ν u0) (T : ℝ),
+    0 < T ∧ ENNReal.ofReal (C_star T) < ClassicalNS.gradIntegral sol T
+
+theorem intended_correspondence_hypB_false :
+    formal_claim_hypB_false ↔ paper_claim_hypB_false := by
+  constructor
+  · intro h C_star
+    by_contra hne
+    apply h C_star
+    intro ν u0 sol T hT
+    by_contra hle
+    exact hne ⟨ν, u0, sol, T, hT, not_le.1 hle⟩
+  · intro h C_star hB
+    obtain ⟨ν, u0, sol, T, hT, hlt⟩ := h C_star
+    exact absurd (hB sol T hT) (not_le.2 hlt)
 
 def formal_claim_clay_not_auto : Prop :=
   ∃ sol : FrohmanianTripleArchitectureLifespan.NavierStokesUnifiedData,
@@ -626,34 +700,46 @@ theorem paper_claim_glob_fin_holds : paper_claim_glob_fin :=
   intended_correspondence_glob_fin.mp formal_claim_glob_fin_holds
 
 theorem formal_claim_fin_glob_holds : formal_claim_fin_glob :=
-  ClassicalNS.gradIntegral_finite_implies_global
+  @ClassicalNS.gradIntegral_finite_implies_global
 
 theorem paper_claim_fin_glob_holds : paper_claim_fin_glob :=
   intended_correspondence_fin_glob.mp formal_claim_fin_glob_holds
 
 theorem formal_claim_clay_iff_holds : formal_claim_clay_iff :=
-  ClassicalNS.clayB_iff_gradIntegral_finite
+  @ClassicalNS.clayB_iff_gradIntegral_finite
 
 theorem paper_claim_clay_iff_holds : paper_claim_clay_iff :=
   intended_correspondence_clay_iff.mp formal_claim_clay_iff_holds
 
 theorem formal_claim_formB_clay_holds : formal_claim_formB_clay :=
-  fun {_} => ClassicalNS.formB_implies_clayB
+  @ClassicalNS.formB_implies_clayB
 
 theorem paper_claim_formB_clay_holds : paper_claim_formB_clay :=
   intended_correspondence_formB_clay.mp formal_claim_formB_clay_holds
 
 theorem formal_claim_formB_bridge_holds : formal_claim_formB_bridge :=
-  fun {_} => ClassicalNS.analyticBridge_of_formB
+  ClassicalNS.analyticBridge_of_formB
 
 theorem paper_claim_formB_bridge_holds : paper_claim_formB_bridge :=
   intended_correspondence_formB_bridge.mp formal_claim_formB_bridge_holds
 
 theorem formal_claim_formB_Hs_holds : formal_claim_formB_Hs :=
-  fun {_} {_} {_} => ClassicalNS.formB_Hs_bound
+  @ClassicalNS.formB_Hs_bound
 
 theorem paper_claim_formB_Hs_holds : paper_claim_formB_Hs :=
   intended_correspondence_formB_Hs.mp formal_claim_formB_Hs_holds
+
+theorem formal_claim_bkm_false_holds : formal_claim_bkm_false :=
+  ClassicalNS.not_BKMCriterion
+
+theorem paper_claim_bkm_false_holds : paper_claim_bkm_false :=
+  intended_correspondence_bkm_false.mp formal_claim_bkm_false_holds
+
+theorem formal_claim_hypB_false_holds : formal_claim_hypB_false :=
+  ClassicalNS.not_hypothesisB
+
+theorem paper_claim_hypB_false_holds : paper_claim_hypB_false :=
+  intended_correspondence_hypB_false.mp formal_claim_hypB_false_holds
 
 theorem formal_claim_clay_not_auto_holds : formal_claim_clay_not_auto :=
   FrohmanianTripleArchitectureLifespan.clayStatementB_not_automatic

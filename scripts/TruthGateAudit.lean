@@ -26,7 +26,8 @@ open Lean Meta Elab Command
 namespace TruthGateAudit
 
 def standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-def mains : List Name := [`ClassicalNS.analyticBridge_of_formB_forall]
+def mains : List Name :=
+  [`ClassicalNS.analyticBridge_iff_formB, `ClassicalNS.not_hypothesisB, `ClassicalNS.not_BKMCriterion]
 
 partial def reach (env : Environment) (todo : List Name) (seen : NameSet) : NameSet :=
   match todo with

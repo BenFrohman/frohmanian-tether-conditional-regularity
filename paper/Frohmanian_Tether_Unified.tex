@@ -27,7 +27,7 @@
 \author{Benjamin Stanley Frohman}
 \address{Independent Researcher, Texas, United States}
 \thanks{Independent Researcher, Texas, United States. ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}. Copyright (c) 2026 Benjamin Stanley Frohman. The paper (this PDF and its \LaTeX\ source) is licensed under CC BY~4.0. Lean code in the companion repository is licensed under the Apache License~2.0.}
-\date{November 24, 2026}
+\date{November 30, 2026}
 
 \input{provenance-stamp.tex}
 
@@ -114,10 +114,13 @@ It is not a theorem and it has no proof. Clay Statement~(B) remains open.
 
 \section{Open formalization items}
 
-The following claims appeared as theorems in earlier versions of this manuscript. They are not formalized in the companion Lean development, and this paper does not present them as proved or as kernel-certified:
+Two statements that appeared as theorems in earlier versions of this manuscript are classical theorems, proved in the cited literature. They are not formalized in the companion Lean development, and this paper attaches no kernel certificate to them:
 \begin{itemize}
-\item Kato local existence and a deterministic lifespan bound for arbitrary data in \(H^s\) (\(s>5/2\));
-\item Fujita--Kato global regularity for sufficiently small data in \(\dot H^{1/2}\);
+\item Kato local existence and a lifespan bound for data in \(H^s\) (\(s>5/2\))~\cite{Kato1972};
+\item Fujita--Kato global regularity for sufficiently small data in \(\dot H^{1/2}\)~\cite{FujitaKato1964}.
+\end{itemize}
+The following claims also appeared as theorems in earlier versions. They are not formalized in the companion Lean development, and this paper does not present them as proved or as kernel-certified:
+\begin{itemize}
 \item a strain-only continuation criterion, logarithmic Sobolev bounds relating \(\|\nabla\uvec\|_{L^\infty}\) to \(\|\wvec\|_{L^\infty}\), a double-exponential \(H^s\) majorant, and a parabolic bootstrap to \(C^\infty\);
 \item the geometric metriplectic completion of Arnold's Lie--Poisson framework on \(\mathrm{SDiff}(\T^3)\) as a derivation of the Navier--Stokes equations on the torus (the repository does contain abstract degeneracy and symmetry lemmas in \texttt{FrohmanianTripleArchitecture.lean}; those lemmas are not a kernel-checked derivation of the PDE on \(\T^3\)).
 \end{itemize}
@@ -135,8 +138,8 @@ Theorem~\ref{thm:A} & Lean-certified, conditional & \(\texttt{BKMCriterionSmooth
 Proposition~\ref{prop:false} & Lean-certified & \(\forall C_\star,\ \neg\,\texttt{HypothesisB}\,C_\star\) and \(\neg\,\texttt{BKMCriterion}\) \\
 \texttt{formB\_Hs\_bound} & Lean-certified, conditional & \texttt{FormBPerSolution}, \texttt{BKMCriterionSmooth} and \texttt{KatoPonceEnergy} give the exponential \(H^s\)-style bound \\
 Open target & Statement only, not proved & \texttt{analytic\_bridge\_unconditional\_Statement} \\
-Kato local existence & Open, not formalized & not claimed \\
-Fujita--Kato small-data & Open, not formalized & not claimed \\
+Kato local existence & Classical~\cite{Kato1972}, not formalized in Lean & cited, not Lean-certified \\
+Fujita--Kato small-data & Classical~\cite{FujitaKato1964}, not formalized in Lean & cited, not Lean-certified \\
 Strain-only / log-Sobolev / bootstrap & Open, not formalized & not claimed \\
 Clay Statement~(B) & Open & unconditional large-data global regularity \\
 \bottomrule

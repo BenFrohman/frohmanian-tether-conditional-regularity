@@ -14,7 +14,7 @@
 \author{Benjamin Stanley Frohman\\
 \small Independent Researcher, Texas, United States\\
 \small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
-\date{November 24, 2026}
+\date{November 30, 2026}
 
 \input{provenance-stamp.tex}
 
@@ -23,7 +23,7 @@
 \noindent{\small Copyright (c) 2026 Benjamin Stanley Frohman. The paper (this PDF and its \LaTeX\ source) is licensed under CC BY~4.0. Lean code in the companion repository is licensed under the Apache License~2.0.}\par\medskip
 
 \begin{abstract}
-This note states only what a Lean~4 kernel certificate proves in the companion repository, and lists three classical theorems that are not formalized there. Lean proves a conditional equivalence: if the named hypothesis \texttt{BKMCriterionSmooth} holds, then a per-solution bound on \(\int_0^T\|\nabla\mathbf{u}(t)\|_{L^\infty}\,dt\) holds if and only if every maximal classical solution of periodic incompressible Navier--Stokes with smooth, periodic, divergence-free data is global. Lean also proves that the earlier hypotheses \texttt{HypothesisB} and \texttt{BKMCriterion} are false. Kato local existence, Fujita--Kato small-data global regularity, and the Beale--Kato--Majda continuation criterion itself are not formalized in this repository and are not claimed as proved or as kernel-certified. Clay Millennium Problem Statement~(B) remains open.
+This note states only what a Lean~4 kernel certificate proves in the companion repository, and lists three classical theorems that are not formalized there. Lean proves a conditional equivalence: if the named hypothesis \texttt{BKMCriterionSmooth} holds, then a per-solution bound on \(\int_0^T\|\nabla\mathbf{u}(t)\|_{L^\infty}\,dt\) holds if and only if every maximal classical solution of periodic incompressible Navier--Stokes with smooth, periodic, divergence-free data is global. Lean also proves that the earlier hypotheses \texttt{HypothesisB} and \texttt{BKMCriterion} are false. Kato local existence (Kato 1972), Fujita--Kato small-data global regularity (Fujita--Kato 1964) and the Beale--Kato--Majda continuation criterion (Beale--Kato--Majda 1984) are classical theorems. They are not formalized in this repository and are not claimed as kernel-certified. Clay Millennium Problem Statement~(B) remains open.
 \end{abstract}
 
 \section{The Lean-certified equivalence}
@@ -42,7 +42,7 @@ The official kernel certificate is the GitHub Actions artifact for the commit an
 
 \section{Open formalization items}
 
-Earlier versions of this note stated three classical theorems with proof sketches: Kato local existence and a lifespan bound (former Theorem~2.1), Fujita--Kato small-data global regularity (former Theorem~3.1), and the Beale--Kato--Majda continuation criterion (former Theorem~4.1). Those statements are not formalized in the companion Lean development. This paper does not present them as proved and does not attach a kernel certificate to them. Formalizing each of them in Lean, with only the standard axioms and no \texttt{sorry}, is left open.
+Earlier versions of this note stated three classical theorems with proof sketches: Kato local existence and a lifespan bound (former Theorem~2.1), Fujita--Kato small-data global regularity (former Theorem~3.1), and the Beale--Kato--Majda continuation criterion (former Theorem~4.1). These are classical theorems, proved in~\cite{Kato1972}, \cite{FujitaKato1964} and~\cite{BKM1984}. They are not formalized in the companion Lean development, and this note attaches no kernel certificate to them. Formalizing each of them in Lean, with only the standard axioms and no \texttt{sorry}, is left open.
 
 \begin{table}[htbp]
 \centering
@@ -54,9 +54,9 @@ Earlier versions of this note stated three classical theorems with proof sketche
 \midrule
 Theorem~\ref{thm:conditional} & Lean-certified, conditional & \(\texttt{BKMCriterionSmooth}\to(\texttt{FormBPerSolution}\leftrightarrow\texttt{AnalyticBridgeStatement})\) \\
 \texttt{not\_hypothesisB}, \texttt{not\_BKMCriterion} & Lean-certified & \(\forall C_\star,\ \neg\,\texttt{HypothesisB}\,C_\star\) and \(\neg\,\texttt{BKMCriterion}\) \\
-Former Thm.~2.1, Kato local existence & Open, not formalized & not claimed \\
-Former Thm.~3.1, Fujita--Kato & Open, not formalized & not claimed \\
-Former Thm.~4.1, Beale--Kato--Majda & Open, not formalized & not claimed \\
+Former Thm.~2.1, Kato local existence & Classical~\cite{Kato1972}, not formalized in Lean & cited, not Lean-certified \\
+Former Thm.~3.1, Fujita--Kato & Classical~\cite{FujitaKato1964}, not formalized in Lean & cited, not Lean-certified \\
+Former Thm.~4.1, Beale--Kato--Majda & Classical~\cite{BKM1984}, not formalized in Lean & cited, not Lean-certified \\
 Clay Statement~(B) & Open & unconditional large-data global regularity \\
 \bottomrule
 \end{tabular}

@@ -264,3 +264,22 @@ Any use, reproduction, or redistribution, in whole or in part, must retain the [
 See `CITATION.cff`. Author: Frohman, Benjamin Stanley
 (ORCID [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)),
 Independent Researcher.
+
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run47122796730-2dc618d0/](certificates/kernel-certificate-run47122796730-2dc618d0/) holds the unmodified CI artifact from [run 47122796730](https://github.com/BenFrohman/frohmanian-tether-conditional-regularity/actions/runs/47122796730) on commit `2dc618d0` (main), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.30.0-rc1`
+- `Build completed successfully (8279 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 280 theorems in 12 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 14 of 14 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (earlier runs) are kept unchanged as history.
+
+## Zenodo records: current versions
+
+Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
+
+- Vacuity and model-adequacy findings in a Lean formalization of conditional Navier–Stokes regularity: concept DOI (all versions) [10.5281/zenodo.24102968](https://doi.org/10.5281/zenodo.24102968); current version v1.3.1 (2026-11-23) [10.5281/zenodo.24480427](https://doi.org/10.5281/zenodo.24480427).
+- A Lean-certified conditional implication for the 3D incompressible Navier–Stokes equations: Hypothesis B and the Beale–Kato–Majda criterion imply global regularity of maximal classical solutions: concept DOI (all versions) [10.5281/zenodo.24079622](https://doi.org/10.5281/zenodo.24079622); current version v1.3 (2026-11-23) [10.5281/zenodo.24303097](https://doi.org/10.5281/zenodo.24303097).
+- A Lean-certified conditional implication, and three open formalizations, in the classical theory of 3D incompressible Navier–Stokes: concept DOI (all versions) [10.5281/zenodo.24080309](https://doi.org/10.5281/zenodo.24080309); current version v1.3.1 (2026-11-23) [10.5281/zenodo.24480435](https://doi.org/10.5281/zenodo.24480435).

@@ -46,3 +46,16 @@ references:
         given-names: Benjamin Stanley
     doi: 10.5281/zenodo.24080309
     notes: "Concept DOI of the Three Pillars paper."
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24079622
+    description: 'Zenodo concept DOI (all versions): A Lean-certified conditional implication for the 3D incompressible Navier–Stokes equations: Hypothesis B and the Beale–Kato–Majda criterion imply global regularity of maximal classical solutions'
+  - type: doi
+    value: 10.5281/zenodo.24303097
+    description: 'Zenodo current version v1.3 (2026-11-23): A Lean-certified conditional implication for the 3D incompressible Navier–Stokes equations: Hypothesis B and the Beale–Kato–Majda criterion imply global regularity of maximal classical solutions'
+  - type: doi
+    value: 10.5281/zenodo.24080309
+    description: 'Zenodo concept DOI (all versions): A Lean-certified conditional implication, and three open formalizations, in the classical theory of 3D incompressible Navier–Stokes'
+  - type: doi
+    value: 10.5281/zenodo.24480435
+    description: 'Zenodo current version v1.3.1 (2026-11-23): A Lean-certified conditional implication, and three open formalizations, in the classical theory of 3D incompressible Navier–Stokes'
